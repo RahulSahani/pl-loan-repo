@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application Submitted – LoanNest Demo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>window.dataLayer = window.dataLayer || [];</script>
+
+  <!-- Google Tag Manager: replace GTM-XXXXXXX with your container ID, then remove the comment markers.
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+  End Google Tag Manager -->
+</head>
+<body data-page="success">
+  <!-- Google Tag Manager (noscript): uncomment after replacing GTM-XXXXXXX
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  End Google Tag Manager (noscript) -->
+
+  <div class="demo-banner">Demo website for GA4 / GTM practice – not a real lender.</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="LoanNest home">
+        <span class="logo-mark" aria-hidden="true">L</span><span class="logo-text">Loan<b>Nest</b></span>
+      </a>
+      <nav class="main-nav open-always" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#faqs">FAQs</a>
+        <a href="funnel.html">Funnel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container narrow">
+      <div class="success-card" id="success-card" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h1>Application submitted</h1>
+        <p class="lead">Thank you! Your demo application has been received.</p>
+        <dl class="summary">
+          <div><dt>Reference ID</dt><dd id="s-ref">–</dd></div>
+          <div><dt>Current status</dt><dd id="s-status">–</dd></div>
+          <div><dt>Loan amount range</dt><dd id="s-range">–</dd></div>
+          <div><dt>Tenure</dt><dd id="s-tenure">–</dd></div>
+        </dl>
+        <p class="fineprint">Change the status from the application's "Status" step on the home page (or use the Event Debugger scenarios).</p>
+        <a class="btn btn-primary" href="index.html">Back to home</a>
+      </div>
+
+      <div class="success-card" id="empty-card" hidden>
+        <h1>No application found</h1>
+        <p class="lead">Submit a demo application first, then come back to this page.</p>
+        <a class="btn btn-primary" href="index.html#calculator">Start an application</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">© <span id="year">2026</span> LoanNest Demo. For testing purposes only.</div>
+  </footer>
+
+  <script src="js/tracking.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funnel Analytics (Dummy Data) – LoanNest Demo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script>window.dataLayer = window.dataLayer || [];</script>
+
+  <!-- Google Tag Manager: replace GTM-XXXXXXX with your container ID, then remove the comment markers.
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+  End Google Tag Manager -->
+</head>
+<body data-page="funnel">
+  <div class="demo-banner">All numbers on this page are <strong>fictional dummy data</strong> for practising funnel analysis in GA4.</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="LoanNest home">
+        <span class="logo-mark" aria-hidden="true">L</span><span class="logo-text">Loan<b>Nest</b></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="funnel.html" aria-current="page">Funnel</a>
+        <a href="success.html">My application</a>
+        <a class="btn btn-primary btn-sm" href="index.html#calculator">Apply Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section fn-page">
+    <div class="container">
+      <h1>Loan application funnel</h1>
+      <p class="muted">Where users leave, stage by stage – from landing page visit to loan disbursal. Event names match the dataLayer events this site pushes, so you can rebuild the same funnel in GA4 Explore.</p>
+
+      <div class="fn-filters">
+        <label for="f-source">Traffic source</label>
+        <select id="f-source"></select>
+        <label for="f-period">Period</label>
+        <select id="f-period">
+          <option value="1">Last 30 days</option>
+          <option value="0.25">Last 7 days</option>
+          <option value="3">Last 90 days</option>
+        </select>
+      </div>
+
+      <div class="fn-kpis" id="kpis"></div>
+
+      <h2 class="fn-h">1. Application funnel</h2>
+      <p class="muted" id="insight"></p>
+      <div class="fn-funnel" id="funnel"></div>
+
+      <h2 class="fn-h">2. Stage detail &amp; drop-off reasons</h2>
+      <div class="fn-table-wrap">
+        <table class="fn-table">
+          <thead><tr><th>Stage</th><th>Event</th><th>Users</th><th>Left here</th><th>Drop-off</th><th>Avg time</th><th>Top reasons users left</th></tr></thead>
+          <tbody id="stage-rows"></tbody>
+        </table>
+      </div>
+
+      <h2 class="fn-h">3. Approval funnel (after submission)</h2>
+      <div class="fn-two">
+        <div class="fn-funnel" id="approval"></div>
+        <div class="card">
+          <h3>Why applications are rejected</h3>
+          <div id="reject-reasons"></div>
+          <h3 class="fn-sub">Why approved loans are not disbursed</h3>
+          <div id="nodisburse-reasons"></div>
+        </div>
+      </div>
+
+      <h2 class="fn-h">4. Funnel by traffic source</h2>
+      <div class="fn-table-wrap">
+        <table class="fn-table">
+          <thead><tr><th>Source / medium</th><th>Visitors</th><th>Started</th><th>OTP verified</th><th>Submitted</th><th>Approved</th><th>Disbursed</th><th>Visit → lead</th></tr></thead>
+          <tbody id="source-rows"></tbody>
+        </table>
+      </div>
+
+      <p class="fineprint">Dummy data generated from fixed conversion rates in <code>js/funnel.js</code>. Not real analytics.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">© <span id="year">2026</span> LoanNest Demo. For testing purposes only.</div>
+  </footer>
+
+  <script src="js/tracking.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/funnel.js"></script>
+</body>
+</html>

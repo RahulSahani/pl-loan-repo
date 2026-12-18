@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoanNest Demo – Get an Instant Personal Loan Online</title>
+  <meta name="description" content="Demo personal loan website for practising GA4 and Google Tag Manager. Not a real lender.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- dataLayer must exist before GTM loads -->
+  <script>window.dataLayer = window.dataLayer || [];</script>
+
+  <!-- Google Tag Manager: replace GTM-XXXXXXX with your container ID, then remove the comment markers.
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+  End Google Tag Manager -->
+</head>
+<body data-page="home">
+  <!-- Google Tag Manager (noscript): uncomment after replacing GTM-XXXXXXX
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  End Google Tag Manager (noscript) -->
+
+  <div class="demo-banner">Demo website for GA4 / GTM practice – not a real lender. Use fictional data only.</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="LoanNest home">
+        <span class="logo-mark" aria-hidden="true">L</span><span class="logo-text">Loan<b>Nest</b></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <a href="#benefits">Benefits</a>
+        <a href="#eligibility">Eligibility</a>
+        <a href="#documents">Documents</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#faqs">FAQs</a>
+        <a href="funnel.html">Funnel</a>
+        <a href="success.html">My application</a>
+        <button class="btn btn-primary btn-sm" type="button" data-apply>Apply Now</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO + CALCULATOR -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Personal loans from ₹10,000 to ₹5,00,000</p>
+          <h1>Get an Instant Personal Loan Online</h1>
+          <p class="lead">100% digital process, minimal documents and a decision in minutes. Check your indicative EMI first, then start your application right here.</p>
+          <ul class="ticks">
+            <li>No collateral required</li>
+            <li>Flexible tenure of 3 to 36 months</li>
+            <li>Transparent, indicative pricing</li>
+          </ul>
+        </div>
+
+        <div class="calc-card" id="calculator" aria-label="Loan calculator">
+          <h2>Check your EMI</h2>
+          <div class="calc-row">
+            <label for="amount-range">Loan amount</label>
+            <output id="amount-out" for="amount-range">₹1,00,000</output>
+          </div>
+          <input type="range" id="amount-range" min="10000" max="500000" step="1000" value="100000">
+          <div class="range-scale"><span>₹10,000</span><span>₹5,00,000</span></div>
+
+          <div class="calc-row">
+            <label for="tenure-range">Tenure</label>
+            <output id="tenure-out" for="tenure-range">12 months</output>
+          </div>
+          <input type="range" id="tenure-range" min="3" max="36" step="1" value="12">
+          <div class="range-scale"><span>3 months</span><span>36 months</span></div>
+
+          <div class="emi-box" aria-live="polite">
+            <div class="emi-label">Indicative EMI</div>
+            <div class="emi-value" id="emi-out">₹0</div>
+            <dl class="emi-split">
+              <div><dt>Interest</dt><dd id="interest-out">₹0</dd></div>
+              <div><dt>Total payable</dt><dd id="total-out">₹0</dd></div>
+            </dl>
+          </div>
+          <button class="btn btn-primary btn-block" type="button" data-apply id="hero-apply">Apply Now</button>
+          <p class="fineprint">Indicative only, based on a fixed demo rate of 14% p.a. No real offer is made.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMBEDDED APPLICATION (revealed by Apply Now) -->
+    <section class="apply-section" id="apply-section" hidden aria-labelledby="apply-title">
+      <div class="container">
+        <div class="apply-head">
+          <h2 id="apply-title">Your loan application</h2>
+          <button class="btn btn-ghost btn-sm" type="button" id="close-application">Close</button>
+        </div>
+        <div class="iframe-wrap">
+          <p class="iframe-loading" id="iframe-loading">Loading application…</p>
+          <iframe
+            id="loan-application-iframe"
+            title="Personal Loan Application"
+            loading="eager"
+            scrolling="no"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="section" id="benefits">
+      <div class="container">
+        <h2 class="section-title">Why choose LoanNest</h2>
+        <p class="section-sub">Everything you would expect from a modern digital lender (in this demo, anyway).</p>
+        <div class="cards cards-3">
+          <article class="card"><div class="icon" aria-hidden="true">⚡</div><h3>Instant decision</h3><p>Automated checks give you a quick indication of eligibility.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">📄</div><h3>Minimal paperwork</h3><p>Fully online application with simple, digital documentation.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">🗓️</div><h3>Flexible tenure</h3><p>Pick a repayment period between 3 and 36 months.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">🔒</div><h3>Secure by design</h3><p>This demo never collects or transmits real personal data.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">💸</div><h3>Transparent EMI</h3><p>See an indicative EMI before you apply, with no hidden steps.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">📱</div><h3>Mobile first</h3><p>Apply from any device, any time, in a few simple steps.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ELIGIBILITY -->
+    <section class="section section-alt" id="eligibility">
+      <div class="container two-col">
+        <div>
+          <h2 class="section-title left">Eligibility criteria</h2>
+          <p class="section-sub left">Basic criteria used by this demo's validation rules.</p>
+        </div>
+        <ul class="checklist">
+          <li>Indian resident aged between 21 and 60 years</li>
+          <li>Salaried, self-employed, professional or business owner</li>
+          <li>Minimum monthly income of ₹15,000</li>
+          <li>Active mobile number for OTP verification</li>
+          <li>Loan amount between ₹10,000 and ₹5,00,000</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DOCUMENTS -->
+    <section class="section" id="documents">
+      <div class="container">
+        <h2 class="section-title">Required documents</h2>
+        <p class="section-sub">Illustrative list only – this demo does not ask you to upload anything.</p>
+        <div class="cards cards-4">
+          <article class="card"><h3>Identity proof</h3><p>Government-issued photo ID.</p></article>
+          <article class="card"><h3>Address proof</h3><p>Utility bill or rental agreement.</p></article>
+          <article class="card"><h3>Income proof</h3><p>Recent salary slips or bank statements.</p></article>
+          <article class="card"><h3>Recent photograph</h3><p>A clear, current selfie.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <ol class="steps">
+          <li><span class="step-no">1</span><h3>Verify mobile</h3><p>Enter your number and confirm with an OTP.</p></li>
+          <li><span class="step-no">2</span><h3>Share details</h3><p>Personal, employment and loan details.</p></li>
+          <li><span class="step-no">3</span><h3>Review &amp; submit</h3><p>Check your summary and submit the application.</p></li>
+          <li><span class="step-no">4</span><h3>Track status</h3><p>Follow your application until disbursal.</p></li>
+        </ol>
+        <div class="center"><button class="btn btn-primary" type="button" data-apply>Start your application</button></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faqs">
+      <div class="container narrow">
+        <h2 class="section-title">Frequently asked questions</h2>
+        <div class="faq" id="faq-list">
+          <div class="faq-item">
+            <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-1">Is this a real loan service?</button></h3>
+            <div class="faq-a" id="faq-1" hidden><p>No. LoanNest is a fictional, static demo built to practise Google Analytics 4 and Google Tag Manager tracking. No loan is ever offered or disbursed.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2">What OTP should I use?</button></h3>
+            <div class="faq-a" id="faq-2" hidden><p>Use the dummy OTP <strong>123456</strong>. Any other code shows an "invalid OTP" error and fires a <code>form_error</code> event.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3">Which data should I enter?</button></h3>
+            <div class="faq-a" id="faq-3" hidden><p>Only fictional test data. Use the "Fill test data" buttons inside the application. Nothing is stored on a server or sent to analytics.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4">How is the EMI calculated?</button></h3>
+            <div class="faq-a" id="faq-4" hidden><p>The calculator uses the standard reducing-balance EMI formula with a fixed demo interest rate of 14% per annum. The figure is indicative only.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5">How can I test tracking?</button></h3>
+            <div class="faq-a" id="faq-5" hidden><p>Open the <strong>Event Debugger</strong> at the bottom-right corner. It lists every dataLayer push and has one-click test scenarios such as successful submission, invalid OTP and abandonment.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <h2>Ready to try the journey?</h2>
+        <button class="btn btn-light" type="button" data-apply>Apply Now</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo logo-light" href="index.html"><span class="logo-mark" aria-hidden="true">L</span><span class="logo-text">Loan<b>Nest</b></span></a>
+        <p>A fictional brand created for analytics practice.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#benefits">Benefits</a></li>
+          <li><a href="#eligibility">Eligibility</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="funnel.html">Funnel analytics (dummy data)</a></li>
+          <li><a href="success.html">My application</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Disclaimer</h3>
+        <p>This website is a demo. It is not a financial service, does not provide loans and collects no real personal or financial information. Interest rates shown are illustrative.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">© <span id="year">2026</span> LoanNest Demo. For testing purposes only.</div>
+  </footer>
+
+  <script src="js/tracking.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
